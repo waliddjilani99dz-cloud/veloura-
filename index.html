@@ -70,6 +70,14 @@ h1{font-weight:800;letter-spacing:-.2px}h2{font-weight:800;font-size:23px}
 .total:has(#tot){background:linear-gradient(135deg,#5a2e14,#8a4b22);color:#fff;font-size:17px}
 details{box-shadow:0 4px 12px rgba(90,46,20,.05)}
 </style>
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var i="https://analytics.tiktok.com/i18n/pixel/events.js";ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=i,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=i+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+  ttq.load('DCBUFARC77U4GNL571E0');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+<style>.offer{display:inline-block;background:#fff1f4;color:#b0446a;border:1px solid #f2b8c4;border-radius:12px;padding:6px 12px;font-weight:700;margin:0 0 14px}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -78,7 +86,7 @@ details{box-shadow:0 4px 12px rgba(90,46,20,.05)}
     <span class="badge">مجموعة الشتاء</span>
     <h1 id="name"></h1>
     <p id="tagline"></p>
-    <div class="price"><b id="price"></b><s id="oldprice"></s></div>
+    <div class="price"><b id="price"></b><s id="oldprice"></s></div><p class="offer">🎀 عرض خاص: زوجين بـ 3,500 دج بدل 3,800</p>
     <a class="btn gold" href="#order">اطلبيه الآن · الدفع عند الاستلام</a>
   </div>
 </div></header>
@@ -113,7 +121,7 @@ details{box-shadow:0 4px 12px rgba(90,46,20,.05)}
     <label>العنوان بالتفصيل (الحي، الشارع…)<input name="a" required></label>
     <label>المقاس (من 21 إلى 30)<select name="z" required><option value="">اختاري المقاس</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option></select></label>
     <label>اللون<select name="l" required><option value="">اختاري اللون</option><option>أسود</option><option>بني</option></select></label>
-    <label>الكمية<select name="q"><option>1</option><option>2</option><option>3</option></select></label>
+    <label>الكمية<select name="q"><option value="1">زوج واحد · 1,900 دج</option><option value="2">🎀 زوجين · 3,500 دج (وفّري 300)</option><option value="3">3 أزواج · 5,400 دج</option></select></label><label id="xw" style="display:none">مقاس ولون الزوج الثاني (إذا مختلف)<input name="x" placeholder="مثلاً: 24 أسود"></label><label style="display:none"></label>
     <label>نوع التوصيل<select name="d" id="d"><option value="0">إلى المنزل</option><option value="1">إلى مكتب شركة التوصيل</option></select></label>
     <div class="total"><span>سعر المنتج</span><span id="sub"></span></div>
     <div class="total"><span>التوصيل</span><span id="fee"></span></div>
@@ -145,7 +153,7 @@ var CONFIG={
   headline:"دفءٌ ناعم لكل خطوة صغيرة",
   product:"VELOURA UGG Enfant",
   tagline:"حذاء UGG للأطفال ببطانة فرو ناعمة ونعل سميك مريح، يحيط قدمي طفلك بالدفء طوال الشتاء، بأناقة تلفت الأنظار.",
-  price:1900, oldPrice:0,
+  price:1900, oldPrice:0, offer2:3500,
   whatsapp:"213772620500",
   sheetUrl:"https://script.google.com/macros/s/AKfycbzn4qLTMwyfeRvUa8rMwgYwWzxi-j5lZt1u5t6CHjwjlfw-HJIbr6wbX-vHDp-06rhi/exec",  // الصقي هنا رابط Apps Script (ينتهي بـ /exec)
   delivery:"نوصّل إلى ولايتك، وتدفعين عند الاستلام فقط. يُحسب سعر التوصيل تلقائياً حسب ولايتك ونوع التوصيل (منزل أو مكتب).",
@@ -154,6 +162,7 @@ var CONFIG={
 };
 // ==============================
 function $(i){return document.getElementById(i)}
+function sumq(q){q=Number(q)||1;return Math.floor(q/2)*CONFIG.offer2+(q%2)*CONFIG.price}
 function dz(n){return Number(n).toLocaleString("fr-FR")+" دج"}
 $("brand").textContent=CONFIG.shop;$("shop2").textContent=CONFIG.shop;
 $("name").textContent=CONFIG.headline;$("tagline").textContent=CONFIG.tagline;
@@ -179,21 +188,23 @@ W.addEventListener("change",function(){
 Cm.addEventListener("change",function(){var on=Cm.value==="other";OCW.style.display=on?"grid":"none";OC.required=on});
 var f=$("f");
 var FEES={"01":[1300,800],"02":[750,450],"03":[900,450],"04":[700,450],"05":[700,450],"06":[750,450],"07":[900,450],"08":[1000,600],"09":[700,450],"10":[750,450],"11":[1500,750],"12":[800,450],"13":[850,450],"14":[850,450],"15":[750,450],"16":[600,450],"17":[900,500],"18":[700,450],"19":[450,300],"20":[800,450],"21":[750,450],"22":[850,450],"23":[750,450],"24":[700,450],"25":[700,450],"26":[750,450],"27":[850,450],"28":[800,450],"29":[850,450],"30":[900,450],"31":[850,450],"32":[1000,500],"33":[1700,800],"34":[550,450],"35":[700,450],"36":[750,450],"37":[1600,800],"38":[800,450],"39":[900,450],"40":[750,450],"41":[750,450],"42":[700,450],"43":[700,450],"44":[750,450],"45":[1000,500],"46":[850,450],"47":[900,600],"48":[850,450],"49":[1300,750],"50":[1500,750],"51":[900,500],"52":[1050,550],"53":[1400,750],"55":[1000,550],"56":[1600,800],"57":[900,500],"58":[1000,500]};
-function upd(){var s=CONFIG.price*Number(f.q.value);$("sub").textContent=dz(s);var g=GEO[W.value];if(!g){$("fee").textContent="اختاري الولاية";$("tot").textContent=dz(s);return}var r=FEES[g[0]];if(!r){$("fee").textContent="يُؤكَّد عند الاتصال";$("tot").textContent=dz(s)+" + التوصيل";return}var x=r[Number(f.d.value)];$("fee").textContent=dz(x);$("tot").textContent=dz(s+x)}
+function upd(){var s=sumq(f.q.value);$("xw").style.display=Number(f.q.value)>1?"":"none";$("sub").textContent=dz(s);var g=GEO[W.value];if(!g){$("fee").textContent="اختاري الولاية";$("tot").textContent=dz(s);return}var r=FEES[g[0]];if(!r){$("fee").textContent="يُؤكَّد عند الاتصال";$("tot").textContent=dz(s)+" + التوصيل";return}var x=r[Number(f.d.value)];$("fee").textContent=dz(x);$("tot").textContent=dz(s+x)}
 f.q.addEventListener("change",upd);f.d.addEventListener("change",upd);W.addEventListener("change",upd);upd();
 f.addEventListener("submit",function(e){
   e.preventDefault();
-  var m="طلب جديد من "+CONFIG.shop+"\nالمنتج: "+CONFIG.product+"\nاللون: "+f.l.value+"\nالمقاس: "+f.z.value+"\nالكمية: "+f.q.value+"\nنوع التوصيل: "+(f.d.value==="1"?"إلى مكتب شركة التوصيل":"إلى المنزل")+"\nسعر التوصيل: "+$("fee").textContent+"\nالمجموع مع التوصيل: "+$("tot").textContent+"\nالاسم: "+f.n.value+"\nالهاتف: "+f.t.value+"\nالولاية: "+wname()+"\nالبلدية: "+cname()+"\nالعنوان: "+f.a.value;
+  if(window.__sent){return}window.__sent=true;var B=f.querySelector("button[type=submit]");B.disabled=true;B.textContent="تم إرسال طلبك ✅";setTimeout(function(){window.__sent=false;B.disabled=false;B.textContent="تأكيد الطلب عبر واتساب"},15000);
+  var m="طلب جديد من "+CONFIG.shop+"\nالمنتج: "+CONFIG.product+"\nاللون: "+f.l.value+"\nالمقاس: "+f.z.value+"\nالكمية: "+f.q.value+(f.x&&f.x.value?" (الزوج الثاني: "+f.x.value+")":"")+"\nنوع التوصيل: "+(f.d.value==="1"?"إلى مكتب شركة التوصيل":"إلى المنزل")+"\nسعر التوصيل: "+$("fee").textContent+"\nالمجموع مع التوصيل: "+$("tot").textContent+"\nالاسم: "+f.n.value+"\nالهاتف: "+f.t.value+"\nالولاية: "+wname()+"\nالبلدية: "+cname()+"\nالعنوان: "+f.a.value;
   if(CONFIG.sheetUrl){
     try{
-      var g=GEO[W.value],r=g?FEES[g[0]]:null,fee=r?r[Number(f.d.value)]:"",tot=r?CONFIG.price*Number(f.q.value)+fee:"";
+      var g=GEO[W.value],r=g?FEES[g[0]]:null,fee=r?r[Number(f.d.value)]:"",tot=r?sumq(f.q.value)+fee:"";
       fetch(CONFIG.sheetUrl,{method:"POST",mode:"no-cors",keepalive:true,body:JSON.stringify({
         name:f.n.value,phone:f.t.value,wilaya:wname(),commune:cname(),address:f.a.value,
-        color:f.l.value,size:f.z.value,qty:f.q.value,
+        color:f.l.value,size:f.z.value+(f.x&&f.x.value?" + "+f.x.value:""),qty:f.q.value,
         delivery:f.d.value==="1"?"إلى المكتب":"إلى المنزل",fee:fee,total:tot,product:CONFIG.product
       })}).catch(function(){});
     }catch(err){}
   }
+  try{var _q=Number(f.q.value);if(window.ttq){ttq.track("PlaceAnOrder",{contents:[{content_id:"ugg-enfant",content_name:CONFIG.product,quantity:_q,price:CONFIG.price}],value:sumq(_q),currency:"DZD"});ttq.track("SubmitForm")}}catch(x){}
   var a=$("fb");a.href="https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(m);
   $("fallback").style.display="block";a.click();
 });
@@ -201,6 +212,7 @@ var ths=document.querySelectorAll("#thumbs button");
 function show(i){$("main").src=ths[i].querySelector("img").src;for(var j=0;j<ths.length;j++){ths[j].className=j===i?"on":""}}
 for(var i=0;i<ths.length;i++){(function(i){ths[i].addEventListener("click",function(){show(i)})})(i)}
 show(0);
+if(window.ttq){ttq.track("ViewContent",{contents:[{content_id:"ugg-enfant",content_name:CONFIG.product,price:CONFIG.price}],value:CONFIG.price,currency:"DZD"})}
 </script>
 </body>
 </html>
