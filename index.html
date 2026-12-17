@@ -28,8 +28,8 @@ p{margin:0 0 10px}.muted{color:var(--muted)}
 .badge{display:inline-block;background:var(--gold);color:#2b1810;font-size:13px;font-weight:700;padding:3px 14px;border-radius:99px;margin-bottom:12px}
 h1{font-size:clamp(26px,6.4vw,38px);line-height:1.35;margin:0 0 8px;color:#fff}
 .hero p{color:#f1e2d1}
-.price{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:10px 0 16px}
-.price b{font-size:38px;color:var(--gold)}.price s{color:#d7bfa6;font-size:18px}
+.price{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:10px 0 12px}
+.price b{font-size:38px;color:var(--gold)}.price s{color:#e8a0a0;font-size:22px;text-decoration-thickness:2px}
 .btn{display:block;background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;font-weight:700;font-size:18px;border:0;border-radius:14px;padding:15px 26px;text-decoration:none;cursor:pointer;font-family:inherit;width:100%;text-align:center;box-shadow:0 8px 20px rgba(90,46,20,.28)}
 :root[data-theme="dark"] .btn{color:#fff}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#fff}}
@@ -77,7 +77,7 @@ details{box-shadow:0 4px 12px rgba(90,46,20,.05)}
   ttq.page();
 }(window, document, 'ttq');
 </script>
-<style>.offer{display:inline-block;background:#fff1f4;color:#b0446a;border:1px solid #f2b8c4;border-radius:12px;padding:6px 12px;font-weight:700;margin:0 0 14px}</style>
+<style>.offer{display:inline-block;background:#fff1f4;color:#b0446a;border:1px solid #f2b8c4;border-radius:12px;padding:6px 12px;font-weight:700;margin:0 0 10px}.offer{background:#c2185b;color:#fff;border-color:#c2185b;font-size:17px;display:table}.cd{display:table;background:#1a1a1a;color:#ffd54f;border-radius:12px;padding:6px 12px;font-weight:700;margin:0 0 16px;font-size:16px}#cdt{font-variant-numeric:tabular-nums;direction:ltr;display:inline-block}</style>
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -86,7 +86,7 @@ details{box-shadow:0 4px 12px rgba(90,46,20,.05)}
     <span class="badge">مجموعة الشتاء</span>
     <h1 id="name"></h1>
     <p id="tagline"></p>
-    <div class="price"><b id="price"></b><s id="oldprice"></s></div><p class="offer">🎀 عرض خاص: زوجين بـ 4,000 دج بدل 4,400</p>
+    <div class="price"><s id="oldprice"></s><b id="price"></b></div><p class="offer">🎀 عرض خاص: زوجين بـ 4,000 دج فقط</p><div class="cd">⏳ العرض ينتهي خلال <span id="cdt">--:--:--</span></div>
     <a class="btn gold" href="#order">اطلبيه الآن · الدفع عند الاستلام</a>
   </div>
 </div></header>
@@ -153,7 +153,7 @@ var CONFIG={
   headline:"دفءٌ ناعم لكل خطوة صغيرة",
   product:"VELOURA UGG Enfant",
   tagline:"حذاء UGG للأطفال ببطانة فرو ناعمة ونعل سميك مريح، يحيط قدمي طفلك بالدفء طوال الشتاء، بأناقة تلفت الأنظار.",
-  price:2200, oldPrice:0, offer2:4000,
+  price:2200, oldPrice:2500, offer2:4000,
   whatsapp:"213772620500",
   sheetUrl:"https://script.google.com/macros/s/AKfycbzn4qLTMwyfeRvUa8rMwgYwWzxi-j5lZt1u5t6CHjwjlfw-HJIbr6wbX-vHDp-06rhi/exec",  // الصقي هنا رابط Apps Script (ينتهي بـ /exec)
   delivery:"نوصّل إلى ولايتك، وتدفعين عند الاستلام فقط. يُحسب سعر التوصيل تلقائياً حسب ولايتك ونوع التوصيل (منزل أو مكتب).",
@@ -168,6 +168,7 @@ $("brand").textContent=CONFIG.shop;$("shop2").textContent=CONFIG.shop;
 $("name").textContent=CONFIG.headline;$("tagline").textContent=CONFIG.tagline;
 $("price").textContent=dz(CONFIG.price);
 if(CONFIG.oldPrice>CONFIG.price){$("oldprice").textContent=dz(CONFIG.oldPrice)}
+(function(){var e=$("cdt");if(!e)return;function p(n){return(n<10?"0":"")+n}function tk(){var n=new Date(),m=new Date(n);m.setHours(24,0,0,0);var s=Math.max(0,Math.floor((m-n)/1000));e.textContent=p(Math.floor(s/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60)}tk();setInterval(tk,1000)})();
 $("deliv").textContent=CONFIG.delivery;
 $("faq1").textContent=CONFIG.faq[0];$("faq2").textContent=CONFIG.faq[1];$("faq3").textContent=CONFIG.faq[2];
 $("wafoot").href="https://wa.me/"+CONFIG.whatsapp;
